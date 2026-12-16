@@ -1,0 +1,12 @@
+#!/bin/sh
+# Starts Recipe360, the program installed on this computer, as Claude's MCP server (macOS and Linux).
+# The one-line installer from https://recipe.pulso360.ai puts it in ~/.local/bin; otherwise it is looked up by name.
+# This script only starts the program: it reads nothing, sends nothing and changes nothing.
+if [ -x "$HOME/.local/bin/recipe360" ]; then
+  exec "$HOME/.local/bin/recipe360" mcp
+fi
+if command -v recipe360 >/dev/null 2>&1; then
+  exec recipe360 mcp
+fi
+echo "Recipe360 is not installed on this computer. Install it from https://recipe.pulso360.ai and restart Claude." >&2
+exit 1

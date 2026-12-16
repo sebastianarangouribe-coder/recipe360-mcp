@@ -2,10 +2,8 @@
   "mcpServers": {
     "recipe360": {
       "type": "stdio",
-      "command": "recipe360",
-      "args": [
-        "mcp"
-      ]
+      "command": "${CLAUDE_PLUGIN_ROOT}/server/recipe360-mcp",
+      "args": []
     }
   }
 }

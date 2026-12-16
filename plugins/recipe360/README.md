@@ -6,7 +6,7 @@ so the result is the same on every run and on any model, and every run leaves a 
 Your data rows never reach the model.
 
 This plugin connects Claude to the Recipe360 program on your computer and adds the Recipe360 skill, which tells
-Claude when and how to use Recipe360's tools. It holds no code of its own.
+Claude when and how to use Recipe360's tools. It holds no Recipe360 code, only a short script that starts it.
 
 ## Before you install
 
@@ -16,7 +16,8 @@ Recipe360 is a separate program, installed and activated on your computer:
    Windows).
 2. Activate it with your licence key: `recipe360 activate R360-...`. A 14-day free trial is available; after it,
    Recipe360 costs USD 10 a month or USD 90 a year per computer.
-3. Open a new terminal and check that `recipe360 --version` answers. The plugin starts Recipe360 by that name.
+3. Open a new terminal and check that `recipe360 --version` answers. The plugin starts the Recipe360 that the
+   installer put in `~/.local/bin`, or else the one found by that name.
 
 ## Install
 
@@ -49,8 +50,10 @@ Ask Claude in plain words:
 
 ## What it runs, reads and sends
 
-- **Runs** one command, `recipe360 mcp`: the Recipe360 program you installed. It talks to Claude over standard
-  input and output and listens on no port.
+- **Runs** one command, `recipe360 mcp`: the Recipe360 program you installed. The plugin starts it with a short
+  script in its `server` folder (`recipe360-mcp` on macOS and Linux, `recipe360-mcp.cmd` on Windows), which
+  looks for the program in `~/.local/bin` and then by name, and does nothing else. Recipe360 talks to Claude over
+  standard input and output and listens on no port.
 - **Reads** the data files or folders you name for a run, and its workspace (`~/.recipe360`).
 - **Writes** only to its workspace: recipes and their history, run folders and records, settings, and a signing
   key if you create one.
@@ -81,8 +84,8 @@ The full data flow is in [Security and data flow](https://recipe.pulso360.ai/doc
 
 ## License
 
-The files in this plugin folder (the skill, the configuration, this README and the icon) are licensed under the
-Apache License 2.0, in [LICENSE](LICENSE). Recipe360 itself, the program this plugin starts, is not part of the
+The files in this plugin folder (the skill, the configuration, the start scripts, this README and the icon) are
+licensed under the Apache License 2.0, in [LICENSE](LICENSE). Recipe360 itself, the program this plugin starts, is not part of the
 plugin: it is proprietary software, used under its own terms at https://recipe.pulso360.ai/terms/. The licence does not grant use
 of the names Recipe360 or Pulso 360.
 
