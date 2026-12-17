@@ -24,7 +24,8 @@ Recipe360 is a separate program, installed and activated on your computer:
 Add Recipe360 from Claude's plugin directory, or in Claude Code with:
 
 ```
-/plugin install recipe360 --marketplace sebastianarangouribe-coder/recipe360-mcp
+/plugin marketplace add sebastianarangouribe-coder/recipe360-mcp
+/plugin install recipe360@pulso360
 ```
 
 ## Where it works
